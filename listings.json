@@ -1,4 +1,37 @@
 {
-  "listings": [],
+  "listings": [
+    {
+      "id": "ka-3593498545",
+      "city": "Bernau – Börnicker Str. 4",
+      "warm": 553,
+      "cold": 443,
+      "area": 50,
+      "rooms": 1.5,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/schoen-hier-zu-wohnen-/3593498545-203-7924",
+      "photos": [],
+      "wbs": null,
+      "verified": false,
+      "status": "Требуется проверка",
+      "checked_at": "2026-12-16T22:34:22.944Z",
+      "expires_at": "2026-12-17T22:34:22.948Z",
+      "kind": "apartment"
+    },
+    {
+      "id": "is-173483617",
+      "city": "Bernau – Helmut-Kohl-Allee 11",
+      "warm": 700,
+      "cold": 590,
+      "area": 35.02,
+      "rooms": 1,
+      "link": "https://www.immobilienscout24.de/expose/173483617",
+      "photos": [],
+      "wbs": null,
+      "verified": false,
+      "status": "Требуется проверка",
+      "checked_at": "2026-12-16T22:34:22.944Z",
+      "expires_at": "2026-12-17T22:34:22.948Z",
+      "kind": "apartment"
+    }
+  ],
   "sync_test_at": "2026-12-16T22:30:06.264Z"
 }
