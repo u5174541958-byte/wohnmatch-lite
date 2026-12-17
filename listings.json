@@ -74,6 +74,36 @@
       "expires_at": "2026-12-18T09:15:58Z",
       "kind": "apartment",
       "verified": true
+    },
+    {
+      "id": "iw-bcadc370-5d17-4201-b956-dc45ec30bb43",
+      "city": "Bernau bei Berlin – Bernau Süd",
+      "warm": 785,
+      "cold": 610,
+      "area": 49.3,
+      "rooms": 2,
+      "link": "https://www.immowelt.de/expose/bcadc370-5d17-4201-b956-dc45ec30bb43",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T10:15:58Z",
+      "expires_at": "2026-12-18T10:15:58Z",
+      "kind": "apartment",
+      "verified": true
+    },
+    {
+      "id": "iw-376210ee-f896-43d8-990c-23d376290fee",
+      "city": "Berlin-Niederschönhausen – Dietzgenstraße 80",
+      "warm": 971.58,
+      "cold": 857.77,
+      "area": 42.91,
+      "rooms": 1,
+      "link": "https://www.immowelt.de/expose/376210ee-f896-43d8-990c-23d376290fee",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T10:15:58Z",
+      "expires_at": "2026-12-18T10:15:58Z",
+      "kind": "apartment",
+      "verified": true
     }
   ],
   "sync_test_at": "2026-12-16T22:30:06.264Z"
