@@ -269,6 +269,51 @@
       "expires_at": "2026-12-18T18:16:00Z",
       "kind": "apartment",
       "verified": true
+    },
+    {
+      "id": "is-400070003",
+      "city": "Wandlitz-Klosterfelde",
+      "warm": 772,
+      "cold": 588,
+      "area": 38,
+      "rooms": 2,
+      "link": "https://www.immobilienscout24.de/expose/400070003",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T19:15:58Z",
+      "expires_at": "2026-12-18T19:15:58Z",
+      "kind": "apartment",
+      "verified": true
+    },
+    {
+      "id": "ka-3549112826",
+      "city": "Berlin-Karow",
+      "warm": 800,
+      "cold": "",
+      "area": 46,
+      "rooms": 2,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/attraktive-2-zimmer-wohnung-mit-balkon-zur-vermietung-karow/3549112826-203-26769",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T19:15:58Z",
+      "expires_at": "2026-12-18T19:15:58Z",
+      "kind": "apartment",
+      "verified": true
+    },
+    {
+      "id": "ka-3559683588",
+      "city": "Berlin-Karow",
+      "warm": 998,
+      "cold": 748,
+      "area": 68,
+      "rooms": 2,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/singlewohnung-mit-grosser-terrasse/3559683588-203-26769",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T19:15:58Z",
+      "expires_at": "2026-12-18T19:15:58Z",
+      "kind": "apartment",
+      "verified": true
     }
   ],
   "sync_test_at": "2026-12-16T22:30:06.264Z"
