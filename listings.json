@@ -224,6 +224,51 @@
       "expires_at": "2026-12-18T17:15:59Z",
       "kind": "apartment",
       "verified": true
+    },
+    {
+      "id": "ka-3561368262",
+      "city": "Basdorf – Fontanestraße 2",
+      "warm": 695,
+      "cold": 554,
+      "area": 50.67,
+      "rooms": 1,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/helle-gut-geschnittene-50-67-m-dachgeschosswohnung/3561368262-203-7891",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T18:16:00Z",
+      "expires_at": "2026-12-18T18:16:00Z",
+      "kind": "apartment",
+      "verified": true
+    },
+    {
+      "id": "iw-35863b0f-008b-4a57-9741-56f87417cee5",
+      "city": "Bernau-Friedenstal",
+      "warm": 1130,
+      "cold": 900,
+      "area": 71.17,
+      "rooms": 2,
+      "link": "https://www.immowelt.de/expose/35863b0f-008b-4a57-9741-56f87417cee5",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T18:16:00Z",
+      "expires_at": "2026-12-18T18:16:00Z",
+      "kind": "apartment",
+      "verified": true
+    },
+    {
+      "id": "is-171408073",
+      "city": "Bernau-Friedenstal",
+      "warm": 1300,
+      "cold": 1090,
+      "area": 81.72,
+      "rooms": 2,
+      "link": "https://www.immobilienscout24.de/expose/171408073",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T18:16:00Z",
+      "expires_at": "2026-12-18T18:16:00Z",
+      "kind": "apartment",
+      "verified": true
     }
   ],
   "sync_test_at": "2026-12-16T22:30:06.264Z"
