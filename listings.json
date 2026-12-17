@@ -374,6 +374,36 @@
       "expires_at": "2026-12-18T21:16:06Z",
       "kind": "apartment",
       "verified": true
+    },
+    {
+      "id": "ka-3601756708",
+      "city": "Bernau – Waldsiedlung",
+      "warm": 896,
+      "cold": 686,
+      "area": 57,
+      "rooms": 2,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung/3601756708-203-7924",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T23:15:59Z",
+      "expires_at": "2026-12-18T23:15:59Z",
+      "kind": "apartment",
+      "verified": true
+    },
+    {
+      "id": "ka-3601783106",
+      "city": "Bernau – Waldsiedlung",
+      "warm": 1163,
+      "cold": 893,
+      "area": 71.43,
+      "rooms": 2,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/wohnen-im-gruenen-renovierte-2-zimmer-wohnung-mit-terrasse-in-bernau/3601783106-203-7924",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T23:15:59Z",
+      "expires_at": "2026-12-18T23:15:59Z",
+      "kind": "apartment",
+      "verified": true
     }
   ],
   "sync_test_at": "2026-12-16T22:30:06.264Z"
