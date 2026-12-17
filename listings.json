@@ -209,6 +209,21 @@
       "expires_at": "2026-12-18T14:15:59.000Z",
       "kind": "apartment",
       "verified": true
+    },
+    {
+      "id": "is-134751297",
+      "city": "Berlin-Buch – Franz-Schmidt-Straße 13",
+      "warm": 1053,
+      "cold": 825,
+      "area": 55,
+      "rooms": 2,
+      "link": "https://www.immobilienscout24.de/expose/134751297",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-17T17:15:59Z",
+      "expires_at": "2026-12-18T17:15:59Z",
+      "kind": "apartment",
+      "verified": true
     }
   ],
   "sync_test_at": "2026-12-16T22:30:06.264Z"
