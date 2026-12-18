@@ -50,13 +50,13 @@ async function positionFor(a){
  const town=parts[0].replace(/^Bernau$/i,'Bernau bei Berlin').replace(/^Basdorf$/i,'Basdorf, Wandlitz');
  const q=parts.length>1?parts[1]+', '+town:town;
  const area=town.replace(/^Berlin-(.+)$/,'$1, Berlin').replace(/^Bernau-(.+)$/,'$1, Bernau bei Berlin').replace(/^Wandlitz-(.+)$/,'$1, Wandlitz').replace(/^Zepernick$/,'Zepernick, Panketal');
- const queries=[...new Set([q,area,...(/Bernau/.test(town)?['Bernau bei Berlin']:[])])];
+ const queries=[...new Set([q,...(a.regional?[]:[area]),...(/Bernau/.test(town)?['Bernau bei Berlin']:[])])];
  let p;
  for(const query of queries){try{
  const hit=await locate(query);
  if(!Number.isFinite(hit[0])||!Number.isFinite(hit[1])||hit[0]<5||hit[0]>16||hit[1]<47||hit[1]>56)continue;
  if(/^(Berlin|Bernau|Wandlitz|Basdorf|Panketal|Zepernick)/i.test(town)&&(hit[0]<13||hit[0]>14||hit[1]<52.3||hit[1]>53))continue;
- p=hit;if(query!==q||!parts[1]||!/[0-9]/.test(parts[1]))rough.add(key);break
+ const center=a.regional&&centers[town];if(center&&(Math.abs(center[0]-hit[1])>.32||Math.abs(center[1]-hit[0])>.48))continue;p=hit;if(query!==q||!parts[1]||!/[0-9]/.test(parts[1]))rough.add(key);break
  }catch{}}
  if(!p)throw Error('No location');
  const value=[p[1],p[0]];geoCache.set(key,value);return value
@@ -79,6 +79,15 @@ function feedNote(){
  if(missing.length){n.textContent=trUI('Определяем координаты…','Визначаємо координати…','Standorte laden…','Locating…');
  Promise.resolve().then(()=>resolvePositions(missing,()=>note.isConnected&&job===areaJob,()=>{})).then(()=>{if(!note.isConnected||job!==areaJob)return;if(count()<missing.length&&!main.querySelector('textarea')&&document.activeElement?.tagName!=='INPUT')render();else n.textContent=trUI('Без координат: ','Без координат: ','Ohne Standort: ','Unlocated: ')+count()})}
  }return note
+}
+const centers={'München':[48.137,11.576],'Hamburg':[53.55,10.00],'Köln':[50.94,6.96],'Leipzig':[51.34,12.37],'Frankfurt am Main':[50.11,8.68],'Stuttgart':[48.78,9.18]};
+let regional=[],regionalError=false;
+function parseRegional(data){
+ if(!Array.isArray(data?.listings))throw Error();
+ const now=Date.now();return data.listings.filter(a=>a&&typeof a.city==='string'&&a.city.includes(' – ')&&/^https:\/\/www\.immobilienscout24\.de\/expose\/\d+$/.test(a.link)&&[a.warm,a.rooms,a.area].every(n=>Number.isFinite(n)&&n>0)&&Date.parse(a.checked_at)<=now&&Date.parse(a.expires_at)>now&&Date.parse(a.expires_at)-Date.parse(a.checked_at)<=86400000).map(a=>({...a,regional:true,address:a.city}))
+}
+async function loadRegional(){
+ try{const r=await fetch('./map-listings.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();regional=parseRegional(await r.json());regionalError=false}catch{regionalError=true}
 }
 function mapScreen(){
  const tr=trUI;
@@ -107,13 +116,21 @@ function mapScreen(){
  if(!window.L){node.textContent=tr('Карта недоступна','Карта недоступна','Karte nicht verfügbar','Map unavailable');here.disabled=true;reset.disabled=true;find.disabled=true;notice.textContent='';return}
  const map=areaMap=window.L.map(node).setView([52.7,13.55],11);
  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
- controls.append(btn(tr('Обвести область','Обвести область','Gebiet zeichnen','Draw area'),()=>go(6),'quiet'),btn(t(4),()=>go(4),'quiet'));for(const v of regions())window.L.polygon(v.points,{interactive:false,color:'#287451',fillOpacity:.07}).addTo(map);const layer=window.L.layerGroup().addTo(map);let located=[],failed=0,loading=true,userMoved=false,internalMove=false,activeBounds=null;
+ controls.append(btn(tr('Обвести область','Обвести область','Gebiet zeichnen','Draw area'),()=>go(6),'quiet'),btn(t(4),()=>go(4),'quiet'));for(const v of regions())window.L.polygon(v.points,{interactive:false,color:'#287451',fillOpacity:.07}).addTo(map);const towns=el('select');towns.setAttribute('aria-label',tr('Перейти к городу','Перейти до міста','Stadt auswählen','Go to city'));
+ const prompt=el('option',tr('Быстрый переход к городу','Перейти до міста','Stadt auswählen','Go to city'));prompt.value='';towns.append(prompt);
+ const destinations={'Berlin / Bernau':[52.63,13.47],...centers};
+ for(const city of Object.keys(destinations)){const opt=el('option',city);opt.value=city;towns.append(opt)}
+ towns.onchange=()=>{const p=destinations[towns.value];if(!p)return;userMoved=true;place.value=towns.value;towns.value='';map.setView(p,11,{animate:false});applyArea()};
+ controls.append(towns);
+ const coverage=el('small',tr('Выборка объявлений, не полный рынок. Время проверки указано в карточках.','Вибірка оголошень. Час перевірки в картках.','Auswahl von Angeboten mit Prüfzeit.','Selected listings with check times.'));
+ controls.append(coverage);
+ const layer=window.L.layerGroup().addTo(map);let located=[],failed=0,loading=true,userMoved=false,internalMove=false,activeBounds=null;
  const allPoints=()=>located.filter(x=>!x.a.expires_at||Date.parse(x.a.expires_at)>Date.now());
  function allowed(x){const a=x.a;const n=Number(max.value);const r=rooms.value;return cityOK(a)&&spatial(a)&&(!max.value||a.warm<=n)&&(!s.filter.noWbs||a.wbs!==true)&&(r==='all'||(r==='saved'&&a.rooms>=s.filter.minRooms&&a.rooms<=s.filter.maxRooms)||(r==='3'&&a.rooms>=3)||(r!=='saved'&&r!=='3'&&r!=='all'&&a.rooms===Number(r)))}
- function rows(list){results.replaceChildren();for(const x of [...list].sort((a,b)=>a.a.warm-b.a.warm)){const a=x.a;const item=el('article',null,'map-result');const info=el('div');info.append(el('h3',a.city+(rough.has(a.address||a.city)?tr(' · примерно',' · приблизно',' · ungefähr',' · approx.') :'')),el('small',a.rooms+' · '+a.area+' m²'));const price=el('strong',a.warm+' €');const link=el('a',t(19));link.href=a.link;link.target='_blank';link.rel='noopener noreferrer';item.append(info,price,link);results.append(item)}if(!list.length&&!loading)results.append(el('div',tr('В базе Wohnmatch нет совпадений для этой части карты. На других сайтах могут быть предложения.','Немає квартир у цій області. Зміни масштаб або фільтри.','Keine Wohnungen hier. Zoom oder Filter ändern.','No apartments here. Change zoom or filters.'),'map-empty'))}
+ function rows(list){results.replaceChildren();for(const x of [...list].sort((a,b)=>a.a.warm-b.a.warm)){const a=x.a;const item=el('article',null,'map-result');const info=el('div');info.append(el('h3',a.city+(rough.has(a.address||a.city)?tr(' · примерно',' · приблизно',' · ungefähr',' · approx.') :'')),el('small',a.rooms+' · '+a.area+' m²'));if(a.checked_at)info.append(el('div',tr('Проверено ','Перевірено ','Geprüft ','Checked ')+new Date(a.checked_at).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Berlin'})+' · Berlin'));const price=el('strong',a.warm+' €');const link=el('a',t(19));link.href=a.link;link.target='_blank';link.rel='noopener noreferrer';item.append(info,price,link);results.append(item)}if(!list.length&&!loading)results.append(el('div',tr('В базе Wohnmatch нет совпадений для этой части карты. На других сайтах могут быть предложения.','Немає квартир у цій області. Зміни масштаб або фільтри.','Keine Wohnungen hier. Zoom oder Filter ändern.','No apartments here. Change zoom or filters.'),'map-empty'))}
  function show(list){layer.clearLayers();const groups=[];for(const x of list){const p=map.latLngToLayerPoint(x.pos);const near=groups.find(g=>Math.abs(g.x-p.x)<110&&Math.abs(g.y-p.y)<40);if(near)near.push(x);else{const g=[x];g.x=p.x;g.y=p.y;groups.push(g)}}
  for(const group of groups.values()){const min=Math.min(...group.map(x=>x.a.warm));const label=group.length>1?group.length+' · '+min+'€':min+' €';const icon=window.L.divIcon({className:'price-pin',html:label,iconSize:[group.length>1?104:76,34]});const marker=window.L.marker(group[0].pos,{icon}).addTo(layer);marker.on('click',()=>{rows(group);resultTitle.textContent=tr('Выбранные квартиры','Обрані квартири','Ausgewählte Wohnungen','Selected apartments');notice.textContent=tr('В этой точке: ','У цій точці: ','An diesem Ort: ','At this location: ')+group.length;results.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'})})}
- rows(list);resultTitle.textContent=tr('Квартиры в области','Квартири в області','Wohnungen im Bereich','Apartments in area');notice.textContent=tr('Найдено: ','Знайдено: ','Gefunden: ','Found: ')+list.length+(loading?' · '+tr('Загрузка…','Завантаження…','Lädt…','Loading…'):failed?' · '+tr('Без координат: ','Без координат: ','Ohne Koordinaten: ','No coordinates: ')+failed:'');if(status)notice.append(el('small',' · '+tr('База не обновилась','База не оновилася','Aktualisierung fehlgeschlagen','Refresh failed')));here.classList.remove('map-dirty')}
+ rows(list);resultTitle.textContent=tr('Квартиры в области','Квартири в області','Wohnungen im Bereich','Apartments in area');notice.textContent=tr('Найдено: ','Знайдено: ','Gefunden: ','Found: ')+list.length+(loading?' · '+tr('Загрузка…','Завантаження…','Lädt…','Loading…'):failed?' · '+tr('Без координат: ','Без координат: ','Ohne Koordinaten: ','No coordinates: ')+failed:'');if(status||regionalError)notice.append(el('small',' · '+tr('База не обновилась','База не оновилася','Aktualisierung fehlgeschlagen','Refresh failed')));here.classList.remove('map-dirty')}
  function applyArea(){if(areaMap!==map)return;activeBounds=map.getBounds();const c=map.getCenter();const munich=c.lat>48.04&&c.lat<48.26&&c.lng>11.35&&c.lng<11.8;outside.hidden=!munich;outside.style.display=munich?'grid':'none';show(allPoints().filter(x=>allowed(x)&&activeBounds.contains(x.pos)))}
  function fitAll(){if(areaMap!==map)return;const list=allPoints().filter(allowed);if(list.length){internalMove=true;map.fitBounds(window.L.latLngBounds(list.map(x=>x.pos)),{padding:[36,46],maxZoom:13,animate:false});internalMove=false}else map.setView([52.7,13.55],11);applyArea()}
  let moveTimer;
@@ -121,15 +138,15 @@ function mapScreen(){
  map.on('moveend',()=>{if(!internalMove){clearTimeout(moveTimer);moveTimer=setTimeout(applyArea,220)}});
  map.on('unload',()=>{clearTimeout(moveTimer);clearInterval(feedTimer)});
  max.onchange=applyArea;rooms.onchange=applyArea;
- placeRow.onsubmit=async e=>{e.preventDefault();const q=place.value.trim();if(!q)return;find.disabled=true;try{const p=/^(мюнхен|munich|münchen|muenchen)$/i.test(q)?[11.576,48.137]:await locate(q);if(areaMap!==map)return;userMoved=true;map.setView([p[1],p[0]],12,{animate:false});applyArea();hint.textContent=tr('Двигай карту — список обновится сам.','Рухай карту — список оновиться автоматично.','Karte verschieben – die Liste aktualisiert sich automatisch.','Move the map to update results automatically.')}catch{if(areaMap===map)notice.textContent=tr('Место не найдено','Місце не знайдено','Ort nicht gefunden','Place not found')}finally{find.disabled=false}};
+ placeRow.onsubmit=async e=>{e.preventDefault();const q=place.value.trim();if(!q)return;find.disabled=true;try{const p=/^(мюнхен|munich|münchen|muenchen)$/i.test(q)?[11.576,48.137]:await locate(q);if(areaMap!==map)return;userMoved=true;map.setView([p[1],p[0]],11,{animate:false});applyArea();hint.textContent=tr('Двигай карту — список обновится сам.','Рухай карту — список оновиться автоматично.','Karte verschieben – die Liste aktualisiert sich automatisch.','Move the map to update results automatically.')}catch{if(areaMap===map)notice.textContent=tr('Место не найдено','Місце не знайдено','Ort nicht gefunden','Place not found')}finally{find.disabled=false}};
  let busy=false;
  async function syncMap(first){
  if(busy||areaMap!==map)return;busy=true;
  try{
- await refresh();if(areaMap!==map)return;
- const list=all().filter(cityOK),next=[];let missing=0;
- await resolvePositions(list,()=>areaMap===map,(a,pos)=>{if(pos)next.push({a,pos});else missing++;if(first&&next.length%4===1){located=next;applyArea()}});
- if(areaMap!==map)return;const signature=JSON.stringify([next,missing,status]);if(!first&&previous===signature)return;previous=signature;located=next;failed=missing;loading=false;if(first&&!userMoved)fitAll();else applyArea();
+ await Promise.all([refresh(),loadRegional()]);if(areaMap!==map)return;
+ const base=all();const list=[...regional.filter(a=>Date.parse(a.expires_at)>Date.now()&&!base.some(b=>b.link===a.link)),...base].filter(cityOK),next=[];let missing=0;
+ await resolvePositions(list,()=>areaMap===map,(a,pos)=>{if(pos)next.push({a,pos});else missing++;if(first){located=next;applyArea()}});
+ if(areaMap!==map)return;const signature=JSON.stringify([next,missing,status,regionalError]);if(!first&&previous===signature)return;previous=signature;located=next;failed=missing;loading=false;if(first&&!userMoved)fitAll();else applyArea();
  }finally{busy=false}
  }
  const feedTimer=setInterval(()=>{if(!document.hidden&&s.autoSearch?.enabled!==false)syncMap(false)},60000);
