@@ -479,6 +479,21 @@
       "expires_at": "2026-12-19T07:15:58Z",
       "kind": "apartment",
       "verified": true
+    },
+    {
+      "id": "is24-172586505",
+      "city": "Bernau bei Berlin",
+      "warm": 1050,
+      "cold": 860,
+      "area": 63.4,
+      "rooms": 2,
+      "link": "https://www.immobilienscout24.de/expose/172586505",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-18T08:15:58Z",
+      "expires_at": "2026-12-19T08:15:58Z",
+      "kind": "apartment",
+      "verified": true
     }
   ],
   "sync_test_at": "2026-12-16T22:30:06.264Z"
