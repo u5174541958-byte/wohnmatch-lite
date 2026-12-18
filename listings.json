@@ -91,21 +91,6 @@
       "verified": true
     },
     {
-      "id": "iw-26qt7wfgm6t1",
-      "city": "Panketal – Zepernick",
-      "warm": 1200,
-      "cold": 1100,
-      "area": 60,
-      "rooms": 2,
-      "link": "https://www.immowelt.de/expose/26qt7wfgm6t1",
-      "photos": [],
-      "wbs": false,
-      "checked_at": "2026-12-17T13:15:57Z",
-      "expires_at": "2026-12-18T13:15:57Z",
-      "kind": "apartment",
-      "verified": true
-    },
-    {
       "id": "is-172584379",
       "city": "Bernau – Helmut-Kohl-Allee 5",
       "warm": 985,
