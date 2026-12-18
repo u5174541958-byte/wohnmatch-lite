@@ -434,6 +434,51 @@
       "expires_at": "2026-12-19T02:15:58Z",
       "kind": "apartment",
       "verified": true
+    },
+    {
+      "id": "ka-3600394250",
+      "city": "Bernau",
+      "warm": 829,
+      "cold": 649,
+      "area": 49,
+      "rooms": 2,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/gemuetliches-wohnen-in-bernau-mit-stadtpark-vor-der-haustuer-/3600394250-203-7924",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-18T07:15:58Z",
+      "expires_at": "2026-12-19T07:15:58Z",
+      "kind": "apartment",
+      "verified": true
+    },
+    {
+      "id": "ka-3545522134",
+      "city": "Bernau",
+      "warm": 1100,
+      "cold": "",
+      "area": 66.6,
+      "rooms": 2,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung/3545522134-203-7924",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-18T07:15:58Z",
+      "expires_at": "2026-12-19T07:15:58Z",
+      "kind": "apartment",
+      "verified": true
+    },
+    {
+      "id": "ka-3585003283",
+      "city": "Bernau",
+      "warm": 1111,
+      "cold": 891,
+      "area": 54.07,
+      "rooms": 2,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/2-zimmer-wohnung-mit-terrasse-und-einbaukueche-baujahr-2023/3585003283-203-7924",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-18T07:15:58Z",
+      "expires_at": "2026-12-19T07:15:58Z",
+      "kind": "apartment",
+      "verified": true
     }
   ],
   "sync_test_at": "2026-12-16T22:30:06.264Z"
