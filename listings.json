@@ -404,6 +404,36 @@
       "expires_at": "2026-12-18T23:15:59Z",
       "kind": "apartment",
       "verified": true
+    },
+    {
+      "id": "is-173460484",
+      "city": "Berlin-Blankenburg",
+      "warm": 900,
+      "cold": 720,
+      "area": 27.67,
+      "rooms": 1,
+      "link": "https://www.immobilienscout24.de/expose/173460484",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-18T02:15:58Z",
+      "expires_at": "2026-12-19T02:15:58Z",
+      "kind": "apartment",
+      "verified": true
+    },
+    {
+      "id": "ka-3534395645",
+      "city": "Wandlitz",
+      "warm": 500,
+      "cold": 360,
+      "area": 35.25,
+      "rooms": 1,
+      "link": "https://www.kleinanzeigen.de/s-anzeige/1-raumwohnung-dachgeschoss/3534395645-203-7891",
+      "photos": [],
+      "wbs": false,
+      "checked_at": "2026-12-18T02:15:58Z",
+      "expires_at": "2026-12-19T02:15:58Z",
+      "kind": "apartment",
+      "verified": true
     }
   ],
   "sync_test_at": "2026-12-16T22:30:06.264Z"
