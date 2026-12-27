@@ -1,3 +1,58 @@
 {
-  "listings": []
+  "listings": [
+    {
+      "city": "München – Alt-Moosach",
+      "link": "https://www.immobilienscout24.de/expose/130316451",
+      "warm": 1210,
+      "rooms": 2,
+      "area": 48,
+      "checked_at": "2026-12-27T02:49:43.856Z",
+      "expires_at": "2026-12-28T02:49:43.856Z"
+    },
+    {
+      "city": "Hamburg – Sankt Pauli",
+      "link": "https://www.immobilienscout24.de/expose/167820209",
+      "warm": 970,
+      "rooms": 2,
+      "area": 52,
+      "checked_at": "2026-12-27T02:49:43.856Z",
+      "expires_at": "2026-12-28T02:49:43.856Z"
+    },
+    {
+      "city": "Köln – Kalk-Mülheimer Straße 129",
+      "link": "https://www.immobilienscout24.de/expose/173406419",
+      "warm": 840,
+      "rooms": 2,
+      "area": 45,
+      "checked_at": "2026-12-27T02:49:43.856Z",
+      "expires_at": "2026-12-28T02:49:43.856Z"
+    },
+    {
+      "city": "Leipzig – Am Mückenschlößchen 7",
+      "link": "https://www.immobilienscout24.de/expose/400352087",
+      "warm": 750,
+      "rooms": 2,
+      "area": 51.37,
+      "checked_at": "2026-12-27T02:49:43.856Z",
+      "expires_at": "2026-12-28T02:49:43.856Z"
+    },
+    {
+      "city": "Frankfurt am Main – Gutleutstrasse 158",
+      "link": "https://www.immobilienscout24.de/expose/164994786",
+      "warm": 900,
+      "rooms": 2,
+      "area": 55,
+      "checked_at": "2026-12-27T02:49:43.856Z",
+      "expires_at": "2026-12-28T02:49:43.856Z"
+    },
+    {
+      "city": "Stuttgart – Zuckerleweg 20",
+      "link": "https://www.immobilienscout24.de/expose/400560001",
+      "warm": 860,
+      "rooms": 2,
+      "area": 46,
+      "checked_at": "2026-12-27T02:49:43.856Z",
+      "expires_at": "2026-12-28T02:49:43.856Z"
+    }
+  ]
 }
