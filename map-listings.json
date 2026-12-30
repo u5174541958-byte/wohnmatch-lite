@@ -6,8 +6,17 @@
       "warm": 1210,
       "rooms": 2,
       "area": 48,
-      "checked_at": "2026-12-27T02:49:43.856Z",
-      "expires_at": "2026-12-28T02:49:43.856Z"
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
+    },
+    {
+      "city": "München – Fallmerayerstraße 1a",
+      "link": "https://www.immobilienscout24.de/expose/400602062",
+      "warm": 1130,
+      "rooms": 2,
+      "area": 41,
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
     },
     {
       "city": "Hamburg – Sankt Pauli",
@@ -15,8 +24,17 @@
       "warm": 970,
       "rooms": 2,
       "area": 52,
-      "checked_at": "2026-12-27T02:49:43.856Z",
-      "expires_at": "2026-12-28T02:49:43.856Z"
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
+    },
+    {
+      "city": "Hamburg – Kleiststraße 2",
+      "link": "https://www.immobilienscout24.de/expose/400614370",
+      "warm": 975,
+      "rooms": 2,
+      "area": 60,
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
     },
     {
       "city": "Köln – Kalk-Mülheimer Straße 129",
@@ -24,8 +42,17 @@
       "warm": 840,
       "rooms": 2,
       "area": 45,
-      "checked_at": "2026-12-27T02:49:43.856Z",
-      "expires_at": "2026-12-28T02:49:43.856Z"
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
+    },
+    {
+      "city": "Köln – Kalk",
+      "link": "https://www.immobilienscout24.de/expose/142431777",
+      "warm": 815,
+      "rooms": 2,
+      "area": 41,
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
     },
     {
       "city": "Leipzig – Am Mückenschlößchen 7",
@@ -33,17 +60,35 @@
       "warm": 750,
       "rooms": 2,
       "area": 51.37,
-      "checked_at": "2026-12-27T02:49:43.856Z",
-      "expires_at": "2026-12-28T02:49:43.856Z"
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
     },
     {
-      "city": "Frankfurt am Main – Gutleutstrasse 158",
-      "link": "https://www.immobilienscout24.de/expose/164994786",
-      "warm": 900,
+      "city": "Leipzig – Breitenfelder Str. 83",
+      "link": "https://www.immobilienscout24.de/expose/400400521",
+      "warm": 720,
       "rooms": 2,
-      "area": 55,
-      "checked_at": "2026-12-27T02:49:43.856Z",
-      "expires_at": "2026-12-28T02:49:43.856Z"
+      "area": 54,
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
+    },
+    {
+      "city": "Frankfurt am Main – Hafenstraße 25",
+      "link": "https://www.immobilienscout24.de/expose/400494394",
+      "warm": 785,
+      "rooms": 2,
+      "area": 50,
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
+    },
+    {
+      "city": "Frankfurt am Main – Sachsenhausen-Nord",
+      "link": "https://www.immobilienscout24.de/expose/101190624",
+      "warm": 940,
+      "rooms": 2,
+      "area": 45.5,
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
     },
     {
       "city": "Stuttgart – Zuckerleweg 20",
@@ -51,8 +96,17 @@
       "warm": 860,
       "rooms": 2,
       "area": 46,
-      "checked_at": "2026-12-27T02:49:43.856Z",
-      "expires_at": "2026-12-28T02:49:43.856Z"
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
+    },
+    {
+      "city": "Stuttgart – Rotebühl",
+      "link": "https://www.immobilienscout24.de/expose/173035560",
+      "warm": 1130,
+      "rooms": 2,
+      "area": 54.64,
+      "checked_at": "2026-12-30T13:00:06.000Z",
+      "expires_at": "2026-12-31T13:00:06.000Z"
     }
   ]
 }
